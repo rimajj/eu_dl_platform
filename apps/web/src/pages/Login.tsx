@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { login, otpRequest, otpVerify } from '../api';
 import { tr } from '../i18n';
+import { isNative } from '../gps';
+import { API_BASE } from '../api';
 
 export function Login({ onLogin }: { onLogin: () => void }) {
   const [mode, setMode] = useState<'pw' | 'otp'>('pw');
@@ -33,6 +35,11 @@ export function Login({ onLogin }: { onLogin: () => void }) {
       )}
       <button className="link" onClick={() => { setMode(mode === 'pw' ? 'otp' : 'pw'); setSent(false); }}>{mode === 'pw' ? tr('otp_login') : tr('password')}</button>
       {err && <p className="err">{err}</p>}
+      {(isNative() || !API_BASE && location.protocol === 'capacitor:') && (
+        <label>Servidor de la cooperativa
+          <input defaultValue={API_BASE} placeholder="https://eudr.ejemplo.org" onBlur={(e) => { localStorage.setItem('server', e.target.value.trim()); location.reload(); }} />
+        </label>
+      )}
     </div>
   );
 }

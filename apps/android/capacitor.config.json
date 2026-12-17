@@ -1,0 +1,7 @@
+{
+  "appId": "org.chacraabierta.app",
+  "appName": "Chacra Abierta",
+  "webDir": "../web/dist",
+  "server": { "androidScheme": "https" },
+  "plugins": { "BackgroundGeolocation": {} }
+}

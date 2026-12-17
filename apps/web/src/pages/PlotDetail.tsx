@@ -9,6 +9,8 @@ import { getLocale, tr } from '../i18n';
 import { plotIssues, farmerName } from '../local';
 import { MapView, STATUS_COLOR } from '../components/MapView';
 import { IssueList, Badge } from '../components/Issues';
+import { AuthImg } from '../components/AuthImg';
+import { PERU_LEGAL_CATALOG } from '@chacra/shared';
 
 interface ServerPlot { checks: { id: string; status: string; confidence: string; reasons: string[]; provider: string; method_version: string; created_at: string; datasets: Record<string, string> }[]; history: { version: number; created_at: string; source: string }[]; photos: { id: string; caption: string | null; lat: number | null; lon: number | null }[]; reviewCases: { id: string; state: string }[]; referenceAreas: { kind: string; name: string; overlap_m2: number }[] }
 interface LegalItem { code: string; traffic: string; required: boolean }
@@ -66,9 +68,11 @@ export function PlotDetail() {
           {server.data?.referenceAreas.map((r, n) => <p key={n} className="err">⚠ {r.kind}: {r.name} ({r.overlap_m2} m²)</p>)}</div>
       ) : <p className="muted">{online ? tr('loading') : tr('online_only')}</p>}
 
+      {canWrite && <LegalDocForm plotId={id!} farmerId={plot.farmer_id as string} />}
+
       <h3>{tr('photos')}</h3>
       <div className="photos">
-        {server.data?.photos.map((p) => <img key={p.id} src={`/api/files/${p.id}`} alt={p.caption ?? ''} loading="lazy" />)}
+        {server.data?.photos.map((p) => <AuthImg key={p.id} path={`/files/${p.id}`} alt={p.caption ?? ''} />)}
         {localPhotos.map((f) => <img key={f.id} src={URL.createObjectURL(f.blob)} alt="" className="pending" />)}
       </div>
       {canWrite && <label className="btn">📷 {tr('take_photo')}<input type="file" accept="image/*" capture="environment" hidden onChange={(e) => e.target.files?.[0] && void takePhoto(e.target.files[0])} /></label>}
@@ -81,6 +85,39 @@ export function PlotDetail() {
       </div>
 
       {server.data && <><h3>Versiones</h3><ul className="list">{server.data.history.map((h) => <li key={h.version}>v{h.version} · {new Date(h.created_at).toLocaleString()} · {h.source}</li>)}</ul></>}
+    </div>
+  );
+}
+
+/** Landrechts- und Bauerndokumente erfassen (offline): Typ, Nummer, Daten, Foto des Dokuments */
+function LegalDocForm({ plotId, farmerId }: { plotId: string; farmerId: string }) {
+  const [open, setOpen] = useState(false);
+  const [f, setF] = useState({ code: '', number: '', issued_at: '', expires_at: '' });
+  const [file, setFile] = useState<File | null>(null);
+  const docs = useLive(async () => (await db.legal_documents.toArray()).filter((d) => d.plot_id === plotId || d.farmer_id === farmerId), [plotId, farmerId], []);
+  const options = PERU_LEGAL_CATALOG.filter((r) => !r.automatic && r.scope !== 'cooperative');
+  const submit = async () => {
+    const req = options.find((r) => r.code === f.code)!;
+    const fileId = file ? await addFile(file, 'document') : null;
+    await save('legal_documents', uuid(), {
+      requirement_code: f.code, plot_id: req.scope === 'plot' ? plotId : null, farmer_id: req.scope === 'farmer' ? farmerId : null,
+      number: f.number || null, issued_at: f.issued_at || null, expires_at: f.expires_at || null, file_id: fileId,
+    });
+    setOpen(false); setF({ code: '', number: '', issued_at: '', expires_at: '' }); setFile(null);
+  };
+  return (
+    <div>
+      <ul className="list">{docs.map((d) => <li key={d.id}>📄 {tr('legal.' + d.requirement_code)} {d.number ? `· ${d.number}` : ''} {d.expires_at ? `· ${tr('expires')} ${String(d.expires_at).slice(0, 10)}` : ''} {d.status ? <small>({String(d.status)})</small> : null}</li>)}</ul>
+      {!open ? <button onClick={() => setOpen(true)}>＋ {tr('documents')}</button> : (
+        <div className="box">
+          <select value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })}><option value="">—</option>{options.map((r) => <option key={r.code} value={r.code}>{tr('legal.' + r.code)}</option>)}</select>
+          <input placeholder="N°" value={f.number} onChange={(e) => setF({ ...f, number: e.target.value })} />
+          <div className="row"><label>{tr('date')}<input type="date" value={f.issued_at} onChange={(e) => setF({ ...f, issued_at: e.target.value })} /></label>
+            <label>{tr('expires')}<input type="date" value={f.expires_at} onChange={(e) => setF({ ...f, expires_at: e.target.value })} /></label></div>
+          <label className="btn">📷 {file ? '✓' : tr('take_photo')}<input type="file" accept="image/*,application/pdf" capture="environment" hidden onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label>
+          <div className="row"><button disabled={!f.code} onClick={() => void submit()}>{tr('save')}</button><button className="link" onClick={() => setOpen(false)}>{tr('cancel')}</button></div>
+        </div>
+      )}
     </div>
   );
 }
