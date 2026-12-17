@@ -53,8 +53,12 @@ async function refreshStatus(t: Tx, ddsId: string) {
 export async function ddsRoutes(app: FastifyInstance) {
   app.get('/dds', async (req) => {
     const a = await guard(req, 'dds.read');
-    return tx(a, async (t) => (await t.query(`SELECT d.id, d.lot_id, l.code lot_code, d.activity_type, d.status, d.environment, d.reference_number, d.verification_number, d.submitted_at, d.created_at, d.error,
-      jsonb_extract_path_text(d.risk_assessment, 'conclusion') AS risk FROM dds d LEFT JOIN lots l ON l.id = d.lot_id ORDER BY d.created_at DESC`)).rows);
+    const rows = await tx(a, async (t) => (await t.query(`SELECT d.id, d.lot_id, d.activity_type, d.status, d.environment, d.reference_number, d.verification_number, d.submitted_at, d.created_at, d.error,
+      jsonb_extract_path_text(d.risk_assessment, 'conclusion') AS risk FROM dds d ORDER BY d.created_at DESC`)).rows);
+    // Los-Codes auch für freigegebene Lose anderer Organisationen (Zugriff wurde beim Anlegen der DDS geprüft)
+    const ids = [...new Set(rows.map((r) => r.lot_id).filter(Boolean))];
+    const codes = new Map(ids.length ? (await asSystem((t) => t.query('SELECT id, code FROM lots WHERE id = ANY($1)', [ids]))).rows.map((r) => [r.id, r.code]) : []);
+    return rows.map((r) => ({ ...r, lot_code: codes.get(r.lot_id) ?? null }));
   });
 
   app.get('/dds/:id', async (req) => {
@@ -173,7 +177,7 @@ export async function ddsRoutes(app: FastifyInstance) {
   });
 
   app.get('/traces/echo', async (req) => {
-    await guard(req, 'dds.submit');
+    await guard(req, 'dds.read');
     return { mode: traces().mode, echo: await traces().echo('chacra') };
   });
 }
