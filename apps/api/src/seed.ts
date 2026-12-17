@@ -191,8 +191,7 @@ export async function seed(log = console.log) {
 
     await revalidateOrg(t, coop);
     await recomputeOrgLegality(t, coop);
-    // Erstprüfung aller Parzellen in die Warteschlange (Worker)
-    await t.query(`INSERT INTO jobs (kind, payload) SELECT 'deforestation_check', jsonb_build_object('plot_id', id::text, 'trigger', 'initial') FROM plots WHERE org_id=$1 AND geom IS NOT NULL`, [coop]);
+    // Erstprüfung: der Trigger auf plots hat für jede Parzelle bereits einen Job 'plot_changed' eingereiht (Worker)
     log(`Demodaten angelegt: 60 Farmen, ${plots.length} Parzellen, 1 Lot. Passwort für alle Demo-Konten: ${DEMO_PASSWORD}`);
   });
 }
