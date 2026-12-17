@@ -54,5 +54,18 @@
   "legal.PARTIDA_REGISTRAL": "Partida registral vigente (SUNARP)",
   "legal.POLITICA_LABORAL_COOP": "Política laboral de la cooperativa",
   "legal.POLITICA_DDHH_CLPI": "Política de derechos humanos y consulta previa (CLPI)",
-  "legal.CERTIFICADO_EXPORTADOR": "Registro / certificado de exportador"
+  "legal.CERTIFICADO_EXPORTADOR": "Registro / certificado de exportador",
+  "legal.CONTRATO_COMODATO": "Contrato de comodato (préstamo de uso)",
+  "legal.CONSTANCIA_PERTENENCIA_COMUNIDAD": "Constancia de pertenencia a la comunidad",
+  "legal.ACUERDO_CONSERVACION_ANP": "Acuerdo de conservación con la jefatura del ANP",
+  "legal.DECLARACION_AGROQUIMICOS_RESIDUOS": "Declaración jurada: agroquímicos autorizados (SENASA) y manejo de envases/residuos",
+  "legal.LICENCIA_USO_AGUA": "Licencia o permiso de uso de agua (solo con riego)",
+  "legal.FAJA_MARGINAL": "Fuera de fajas marginales de ríos (ANA)",
+  "legal.AUTORIZACION_VERTIMIENTO": "Autorización de vertimiento de aguas mieles (ANA)",
+  "legal.IGA_FICHA_TECNICA": "Ficha Técnica Ambiental (más de 10 ha)",
+  "legal.IGA_DIA_EIA": "DIA / EIA (más de 50 ha)",
+  "legal.PATRIMONIO_CULTURAL": "Sin afectar sitios arqueológicos (Ministerio de Cultura)",
+  "legal.REGISTRO_TRABAJADORES": "Lista de trabajadores con edades y contratos (si contrata)",
+  "legal.SEGURO_TRABAJADORES": "Seguro de salud (EsSalud/SIS) y Seguro Vida Ley (si contrata)",
+  "legal.POLITICA_ANTICORRUPCION": "Política anticorrupción y conflictos de interés"
 }

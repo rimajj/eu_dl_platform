@@ -35,10 +35,11 @@ export async function migrate(url = config.adminDatabaseUrl, log = console.log):
     await c.query(`ALTER ROLE chacra_app PASSWORD '${config.appDbPassword.replace(/'/g, "''")}'`);
     // Legalitäts-Katalog (Peru) einspielen/aktualisieren; von der Kooperative deaktivierte Punkte bleiben deaktiviert
     for (const r of PERU_LEGAL_CATALOG) {
-      await c.query(`INSERT INTO legal_requirements (code, scope, category, any_of_group, required, validity_months, automatic, legal_basis, authority)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT (code) DO UPDATE SET scope=EXCLUDED.scope, category=EXCLUDED.category, any_of_group=EXCLUDED.any_of_group,
-        required=EXCLUDED.required, validity_months=EXCLUDED.validity_months, automatic=EXCLUDED.automatic, legal_basis=EXCLUDED.legal_basis, authority=EXCLUDED.authority`,
-        [r.code, r.scope, r.category, r.anyOfGroup ?? null, r.required, r.validityMonths ?? null, r.automatic ?? false, r.legalBasis, r.authority]);
+      await c.query(`INSERT INTO legal_requirements (code, scope, category, any_of_group, required, validity_months, automatic, legal_basis, authority, ref, applies_if)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (code) DO UPDATE SET scope=EXCLUDED.scope, category=EXCLUDED.category, any_of_group=EXCLUDED.any_of_group,
+        required=EXCLUDED.required, validity_months=EXCLUDED.validity_months, automatic=EXCLUDED.automatic, legal_basis=EXCLUDED.legal_basis, authority=EXCLUDED.authority,
+        ref=EXCLUDED.ref, applies_if=EXCLUDED.applies_if`,
+        [r.code, r.scope, r.category, r.anyOfGroup ?? null, r.required, r.validityMonths ?? null, r.automatic ?? false, r.legalBasis, r.authority, r.ref ?? null, r.appliesIf ? JSON.stringify(r.appliesIf) : null]);
     }
     return applied;
   } finally {

@@ -35,7 +35,9 @@ export async function loadLotBundle(t: Tx, lotId: string, opts: { anonymize?: bo
       coalesce(jsonb_array_length(jsonb_path_query_array(pi.issues, '$[*] ? (@.severity == "error")')), 1) AS rule_errors,
       dc.status AS defo, dc.created_at AS check_date, dc.datasets, pl.traffic AS legality,
       EXISTS (SELECT 1 FROM review_cases rc WHERE rc.plot_id = p.id AND rc.check_id = dc.id AND rc.state = 'approved') AS approved,
-      EXISTS (SELECT 1 FROM reference_areas r WHERE r.kind IN ('anp','acr') AND ST_Intersects(r.geom, p.geom)) AS anp,
+      (EXISTS (SELECT 1 FROM reference_areas r WHERE r.kind IN ('anp','acr') AND ST_Intersects(r.geom, p.geom))
+        AND NOT EXISTS (SELECT 1 FROM legal_documents d WHERE d.plot_id = p.id AND d.requirement_code = 'ACUERDO_CONSERVACION_ANP' AND d.status = 'verified'
+          AND d.deleted_at IS NULL AND (d.expires_at IS NULL OR d.expires_at > now()))) AS anp,
       EXISTS (SELECT 1 FROM reference_areas r WHERE r.kind IN ('comunidad_nativa','reserva_indigena') AND ST_Intersects(r.geom, p.geom)) AS indig,
       EXISTS (SELECT 1 FROM consents c WHERE c.farmer_id = p.farmer_id AND c.purpose = 'eudr_dds' AND c.revoked_at IS NULL) AS consent
     FROM plots p JOIN farmers f ON f.id = p.farmer_id LEFT JOIN villages v ON v.id = f.village_id

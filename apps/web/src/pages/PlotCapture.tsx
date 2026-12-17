@@ -94,7 +94,7 @@ export function PlotCapture() {
     const data: Record<string, unknown> = {
       farmer_id: form.farmer_id, code, name: form.name ?? null, crop: form.crop, declared_area_ha: form.declared_area_ha ?? null,
       planting_year: form.planting_year ?? null, expected_yield_kg: form.expected_yield_kg ?? null, agroforestry: Boolean(form.agroforestry),
-      shade_trees_per_ha: form.shade_trees_per_ha ?? null, variety: form.variety ?? null, altitude_m: last?.altitude ? Math.round(last.altitude) : (form.altitude_m ?? null),
+      shade_trees_per_ha: form.shade_trees_per_ha ?? null, variety: form.variety ?? null, irrigated: Boolean(form.irrigated), altitude_m: last?.altitude ? Math.round(last.altitude) : (form.altitude_m ?? null),
     };
     if (geom && geom !== existing?.geometry) { data.geometry = geom; data.geom_source = SOURCE[mode]; data.accuracy_m = accuracy; data.raw_coordinates = raw; }
     await save('plots', pid, data, 'upsert', { measured_area_ha: geom && geom.type !== 'Point' ? areaHa(geom) : null });
@@ -142,6 +142,7 @@ export function PlotCapture() {
         <label>{tr('expected_yield')}<input type="number" value={(form.expected_yield_kg as number) ?? ''} onChange={set('expected_yield_kg', true)} /></label>
         <label>{tr('variety')}<input value={(form.variety as string) ?? ''} onChange={set('variety')} /></label>
         <label className="check"><input type="checkbox" checked={Boolean(form.agroforestry)} onChange={set('agroforestry')} /> {tr('agroforestry')}</label>
+        <label className="check"><input type="checkbox" checked={Boolean(form.irrigated)} onChange={set('irrigated')} /> {tr('irrigated')}</label>
         {Boolean(form.agroforestry) && <label>{tr('shade_trees')}<input type="number" value={(form.shade_trees_per_ha as number) ?? ''} onChange={set('shade_trees_per_ha', true)} /></label>}
         <button onClick={() => void submit()} data-testid="plot-save">{tr('save')}</button>
         <small className="muted">{tr('saved_offline')}</small>

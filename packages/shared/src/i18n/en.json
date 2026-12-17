@@ -54,5 +54,18 @@
   "legal.PARTIDA_REGISTRAL": "Valid company registration (SUNARP)",
   "legal.POLITICA_LABORAL_COOP": "Cooperative labour policy",
   "legal.POLITICA_DDHH_CLPI": "Human rights & FPIC policy",
-  "legal.CERTIFICADO_EXPORTADOR": "Exporter registration"
+  "legal.CERTIFICADO_EXPORTADOR": "Exporter registration",
+  "legal.CONTRATO_COMODATO": "Loan-for-use contract (comodato)",
+  "legal.CONSTANCIA_PERTENENCIA_COMUNIDAD": "Community membership certificate",
+  "legal.ACUERDO_CONSERVACION_ANP": "Conservation agreement with the protected area",
+  "legal.DECLARACION_AGROQUIMICOS_RESIDUOS": "Sworn statement: authorised agrochemicals (SENASA) and waste handling",
+  "legal.LICENCIA_USO_AGUA": "Water use licence (irrigated only)",
+  "legal.FAJA_MARGINAL": "Outside river buffer strips (ANA)",
+  "legal.AUTORIZACION_VERTIMIENTO": "Wastewater discharge permit for coffee processing (ANA)",
+  "legal.IGA_FICHA_TECNICA": "Environmental technical sheet (over 10 ha)",
+  "legal.IGA_DIA_EIA": "Environmental impact study (over 50 ha)",
+  "legal.PATRIMONIO_CULTURAL": "No impact on archaeological sites",
+  "legal.REGISTRO_TRABAJADORES": "Worker list with ages and contracts (if hiring)",
+  "legal.SEGURO_TRABAJADORES": "Worker health and life insurance (if hiring)",
+  "legal.POLITICA_ANTICORRUPCION": "Anti-corruption and conflict-of-interest policy"
 }

@@ -9,3 +9,4 @@ apps/web/test-results/
 apps/web/playwright-report/
 data/
 backups/
+*.tsbuildinfo

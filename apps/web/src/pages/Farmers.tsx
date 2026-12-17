@@ -39,7 +39,7 @@ export function FarmerForm({ onDone, initial }: { onDone: () => void; initial?: 
     const id = (initial?.id as string) ?? uuid();
     let code = f.code as string | undefined;
     if (!code) code = `F-${new Date().getFullYear()}-${id.slice(0, 6).toUpperCase()}`;
-    const data: Record<string, unknown> = { code, first_name: f.first_name, last_name: f.last_name, gender: f.gender || null, birth_year: f.birth_year ?? null, village_id: f.village_id || null, status: f.status ?? 'active' };
+    const data: Record<string, unknown> = { code, first_name: f.first_name, last_name: f.last_name, gender: f.gender || null, birth_year: f.birth_year ?? null, village_id: f.village_id || null, status: f.status ?? 'active', hires_workers: Boolean(f.hires_workers) };
     if (f.dni && !String(f.dni).includes('*')) data.dni = f.dni;
     if (f.phone && !String(f.phone).includes('*')) data.phone = f.phone;
     await save('farmers', id, data);
@@ -55,6 +55,7 @@ export function FarmerForm({ onDone, initial }: { onDone: () => void; initial?: 
       <label>{tr('village')}<select value={(f.village_id as string) ?? ''} onChange={set('village_id')}><option value="">—</option>{vs.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}</select></label>
       <label>{tr('gender')}<select value={(f.gender as string) ?? ''} onChange={set('gender')}><option value="">—</option><option value="F">F</option><option value="M">M</option><option value="X">X</option></select></label>
       <label>{tr('birth_year')}<input type="number" value={(f.birth_year as number) ?? ''} onChange={set('birth_year')} min={1920} max={2015} /></label>
+      <label className="check"><input type="checkbox" checked={Boolean(f.hires_workers)} onChange={(e) => setF({ ...f, hires_workers: e.target.checked })} /> {tr('hires_workers')}</label>
       <div className="row"><button type="submit">{tr('save')}</button><button type="button" className="link" onClick={onDone}>{tr('cancel')}</button></div>
       <small className="muted">{tr('saved_offline')}</small>
     </form>

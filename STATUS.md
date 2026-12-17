@@ -7,7 +7,7 @@ Legende: ✅ fertig und getestet · 🟡 gebaut, aber nur gegen Mock/synthetisch
 
 | Suite | Ergebnis |
 |---|---|
-| `packages/shared` – Prüfregeln, Geometrie, GPS-Glättung, EU-GeoJSON, Legalitäts-Ampel, Risiko, Rückverfolgung (Vitest) | 40/40 bestanden |
+| `packages/shared` – Prüfregeln, Geometrie, GPS-Glättung, EU-GeoJSON, Legalitäts-Ampel, Risiko, Rückverfolgung (Vitest) | 43/43 bestanden |
 | `apps/api` – Integration gegen echte PostGIS: Auth/OTP/Refresh-Rotation, RLS-Mandantentrennung, PII-Maskierung, Sync (Idempotenz, Konflikte, Paging, Teil-Ablehnung), fortsetzbarer Upload, Importe, Lose/GeoJSON/Baum, Überbuchung, PDFs, DDS-Ablauf gegen Mock, Freigabe nur mit Einwilligung, Prüffall-Regeln, Audit-Kette/Unveränderbarkeit, Komplettexport | 23/23 bestanden |
 | `worker` – Klassifikation (Chacra-Clara-Fälle, Schattenkaffee, Konvergenz), Whisp-Zuordnung, DB-Lauf | 15/15 bestanden |
 | E2E (Playwright, Chrome, Pixel-7-Emulation): Login → Daten laden → **Netz aus → App-Neustart aus Service Worker** → Bauer + Einwilligung mit Unterschrift + Parzelle per **simuliertem GPS-Ablaufen** (Fläche ≈ 1 ha geprüft) → Netz an → Sync → Daten per API auf dem Server bestätigt; Importeur: Los, Risiko, DDS-Entwurf, Sperre bei nicht vernachlässigbarem Risiko | 2/2 bestanden |
@@ -22,7 +22,7 @@ Legende: ✅ fertig und getestet · 🟡 gebaut, aber nur gegen Mock/synthetisch
 | 4 | Import Kobo/ODK, GeoJSON, KML, SHP, Excel/CSV, Dimitra, PPA | ✅/🟡 | alle Formate getestet mit eigenen Beispieldateien; 🟡 **Dimitra-Exportformat angenommen** (D18), mit echtem Export prüfen |
 | 5 | Prüfregeln + Fehlerliste | ✅ | 26 Regeln, gleich auf Handy und Server |
 | 6 | Entwaldungsprüfung, Prüffälle, Überwachung, Alarme | ✅/🟡 | Logik/Ablauf getestet. 🟡 **Whisp-API nicht live aufgerufen** (kein Schlüssel); Spaltenzuordnung nach Whisp-Doku. 🟡 Raster-Modus nicht mit echten Rastern getestet |
-| 7 | Legalität, Ampel, Risikobild | ✅/🟡 | 🟡 Katalog **nicht gegen den Volltext des „Documento orientador“** geprüft (nicht abrufbar, D10) – vor Echtbetrieb mit dem Leitfaden abgleichen. Automatischer Schutzgebiets-Abgleich nur mit synthetischen Gebieten getestet (amtliche SERNANP/SERFOR-Daten laden) |
+| 7 | Legalität, Ampel, Risikobild | ✅/🟡 | Katalog am 17.12.2026 mit dem „Documento orientador“ abgeglichen (docs/legalidad-abgleich.md): 13 neue Anforderungen, Bedingungen für ANP, Bewässerung, Fläche, Arbeitskräfte. 🟡 Kapitel 7 nur über den EFI-Bericht abgeglichen; Umweltinstrument-Schwellen je Parzelle statt je Betrieb; Fajas marginales/Kulturerbe brauchen amtliche Geodaten; automatischer Schutzgebiets-Abgleich nur mit synthetischen Gebieten getestet. Juristische Prüfung mit einer Kooperative steht aus |
 | 8 | Rückverfolgung ohne Massenbilanz | ✅ | Annahme → Schritte → Los, Ablehnung unbekannter Herkunft/Überbuchung |
 | 9 | Farm-Management | ✅/🟡 | Kalender, Feldbuch, Ernte, Konten, Umfragen beantworten. 🟡 Umfragen **anlegen** nur über API (keine Editor-Oberfläche); Erinnerungen nur per SMS/WhatsApp mit Einwilligung, keine Push-Benachrichtigungen |
 | 10 | Dokumente Importeur, DDS | ✅/🟡 | EU-GeoJSON, PDF-Steckbrief, Risiko PDF+JSON, Entwurf, Referenzweitergabe, Käuferseite ✅. 🟡 **TRACES nur Mock** – V4-Adapter gebaut, gegen die Acceptance-Umgebung **nicht getestet** (kein Zugang). DDS-Änderung (amend) im Adapter, aber ohne API-Route/Oberfläche. Ein TRACES-Zugang je Installation (nicht je Importeur) |
@@ -55,7 +55,7 @@ Legende: ✅ fertig und getestet · 🟡 gebaut, aber nur gegen Mock/synthetisch
 
 1. TRACES-Acceptance-Zugang einrichten und eine DDS echt einreichen (SETUP-CREDENTIALS.md §1).
 2. Whisp-Schlüssel holen, 60 echte Parzellen prüfen und Ergebnisse mit Feldwissen vergleichen.
-3. Legalitätskatalog mit dem „Documento orientador“ und einer Kooperative abgleichen; SERNANP/SERFOR-Geodaten laden.
+3. Legalitätskatalog mit einer Kooperative und einer peruanischen Fachperson gegenlesen (Abgleich mit dem Leitfaden: docs/legalidad-abgleich.md); SERNANP/SERFOR/ANA-Geodaten laden.
 4. APK bauen und auf 2–3 billigen Android-Handys im Feld testen (Ablaufen 30+ Minuten, Bildschirm aus).
 5. Echten Dimitra-Export (mit Einwilligung) importieren und Spaltenzuordnung anpassen.
 6. Server aufsetzen (`docker compose up`), Backup außer Haus einrichten, Wiederherstellung einmal üben.

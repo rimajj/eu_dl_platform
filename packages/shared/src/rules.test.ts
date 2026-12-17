@@ -259,3 +259,28 @@ describe('i18n', () => {
     expect(missingKeys('de')).toEqual([]);
   });
 });
+
+describe('Legalität nach Documento orientador', async () => {
+  const { scopeTraffic, applies, PERU_LEGAL_CATALOG } = await import('./legality.js');
+  const req = (c: string) => PERU_LEGAL_CATALOG.find((r) => r.code === c)!;
+  it('Wasserlizenz nur bei Bewässerung, Acuerdo nur im Schutzgebiet, IGA ab 10 ha', () => {
+    expect(applies(req('LICENCIA_USO_AGUA'), { irrigated: false })).toBe(false);
+    expect(applies(req('LICENCIA_USO_AGUA'), { irrigated: true })).toBe(true);
+    expect(applies(req('ACUERDO_CONSERVACION_ANP'), {})).toBe(false);
+    expect(applies(req('IGA_FICHA_TECNICA'), { areaHa: 8 })).toBe(false);
+    expect(applies(req('IGA_FICHA_TECNICA'), { areaHa: 12 })).toBe(true);
+    expect(applies(req('IGA_DIA_EIA'), { areaHa: 12 })).toBe(false);
+  });
+  it('nicht zutreffende Pflichtpunkte sind grau und machen die Ampel nicht rot', () => {
+    const docs = [{ requirementCode: 'TITULO_PROPIEDAD', status: 'verified' as const }, { requirementCode: 'SERNANP_ANP', status: 'verified' as const }, { requirementCode: 'GEOSERFOR_ZONIFICACION', status: 'verified' as const }];
+    const dry = scopeTraffic('plot', docs, PERU_LEGAL_CATALOG, new Date(), { irrigated: false, areaHa: 2 });
+    expect(dry.overall).toBe('green');
+    expect(dry.items.find((i) => i.code === 'LICENCIA_USO_AGUA')!.traffic).toBe('grey');
+    const wet = scopeTraffic('plot', docs, PERU_LEGAL_CATALOG, new Date(), { irrigated: true, areaHa: 2 });
+    expect(wet.overall).toBe('red');
+  });
+  it('Arbeiterliste und Versicherung nur, wenn der Bauer Arbeitskräfte beschäftigt', () => {
+    expect(applies(req('REGISTRO_TRABAJADORES'), { hiresWorkers: false })).toBe(false);
+    expect(applies(req('SEGURO_TRABAJADORES'), { hiresWorkers: true })).toBe(true);
+  });
+});

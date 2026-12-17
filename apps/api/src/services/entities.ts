@@ -38,11 +38,11 @@ export const ENTITIES: Record<SyncEntity, EntityDef> = {
     required: ['code', 'first_name', 'last_name'],
     fields: {
       code: {}, first_name: {}, last_name: {}, gender: {}, birth_year: { kind: 'number' }, village_id: { kind: 'uuid' },
-      ppa_code: {}, member_since: { kind: 'date' }, status: {}, notes: {},
+      ppa_code: {}, member_since: { kind: 'date' }, status: {}, notes: {}, hires_workers: { kind: 'bool' },
       dni: { write: (v) => ({ dni_enc: encryptField(v as string), dni_hash: blindIndex(v as string) }) },
       phone: { write: (v) => ({ phone_enc: encryptField(v as string) }) },
     },
-    select: `${meta}, code, first_name, last_name, gender, birth_year, village_id, ppa_code, member_since, status, notes, dni_enc, phone_enc, synthetic`,
+    select: `${meta}, code, first_name, last_name, gender, birth_year, village_id, ppa_code, member_since, status, notes, hires_workers, dni_enc, phone_enc, synthetic`,
     present: (r, pii) => {
       const dni = decryptField(r.dni_enc as string);
       const phone = decryptField(r.phone_enc as string);
@@ -58,9 +58,9 @@ export const ENTITIES: Record<SyncEntity, EntityDef> = {
       geometry: { column: 'geom', kind: 'geom' }, geom_source: {}, accuracy_m: { kind: 'number' }, raw_coordinates: {},
       planting_year: { kind: 'number' }, renovation_year: { kind: 'number' }, agroforestry: { kind: 'bool' },
       shade_trees_per_ha: { kind: 'number' }, shade_species: { kind: 'text[]' }, expected_yield_kg: { kind: 'number' },
-      altitude_m: { kind: 'number' }, variety: {}, status: {},
+      altitude_m: { kind: 'number' }, variety: {}, status: {}, irrigated: { kind: 'bool' },
     },
-    select: `${meta}, farmer_id, code, name, crop, declared_area_ha, measured_area_ha, ST_AsGeoJSON(geom, 7)::json AS geometry, geom_source, accuracy_m, raw_coordinates, planting_year, renovation_year, agroforestry, shade_trees_per_ha, shade_species, expected_yield_kg, altitude_m, variety, status, synthetic`,
+    select: `${meta}, farmer_id, code, name, crop, declared_area_ha, measured_area_ha, ST_AsGeoJSON(geom, 7)::json AS geometry, geom_source, accuracy_m, raw_coordinates, planting_year, renovation_year, agroforestry, shade_trees_per_ha, shade_species, expected_yield_kg, altitude_m, variety, status, irrigated, synthetic`,
   },
   consents: {
     table: 'consents', writeAction: 'consent.write', readAction: 'farmer.read',

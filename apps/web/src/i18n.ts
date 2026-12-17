@@ -34,7 +34,7 @@ const es: Dict = {
   harvests: 'Cosechas', surveys: 'Encuestas', accounts: 'Cuentas', calendar: 'Generar calendario', audit: 'Bitácora', export_all: 'Exportar todo',
   verify_chain: 'Verificar integridad', synthetic: 'SINTÉTICO', language: 'Idioma', loading: 'Cargando…', error: 'Error',
   online_only: 'Esta vista necesita conexión.', kg: 'kg', date: 'Fecha', farmer: 'Productor', plot: 'Parcela', notes: 'Notas',
-  activity: 'Actividad', season: 'Campaña', add: 'Agregar', done: 'Hecho', open: 'Abierto', amount: 'Monto', balance: 'Saldo',
+  activity: 'Actividad', season: 'Campaña', irrigated: 'Con riego (no secano)', hires_workers: 'Contrata trabajadores fuera de la familia', add: 'Agregar', done: 'Hecho', open: 'Abierto', amount: 'Monto', balance: 'Saldo',
 };
 
 const en: Dict = {
@@ -59,7 +59,7 @@ const en: Dict = {
   verification: 'Verification number', template: 'Download template', preview: 'Preview', import: 'Import', tasks: 'Tasks', fieldbook: 'Field book',
   harvests: 'Harvests', surveys: 'Surveys', accounts: 'Accounts', calendar: 'Generate calendar', audit: 'Audit log', export_all: 'Export everything',
   verify_chain: 'Verify integrity', synthetic: 'SYNTHETIC', language: 'Language', loading: 'Loading…', error: 'Error', online_only: 'This view needs a connection.',
-  date: 'Date', farmer: 'Farmer', plot: 'Plot', notes: 'Notes', activity: 'Activity', season: 'Season', add: 'Add', done: 'Done', open: 'Open', amount: 'Amount', balance: 'Balance',
+  irrigated: 'Irrigated (not rain-fed)', hires_workers: 'Hires non-family workers', date: 'Date', farmer: 'Farmer', plot: 'Plot', notes: 'Notes', activity: 'Activity', season: 'Season', add: 'Add', done: 'Done', open: 'Open', amount: 'Amount', balance: 'Balance',
 };
 
 const de: Dict = {
@@ -84,7 +84,7 @@ const de: Dict = {
   reference: 'Referenznummer', verification: 'Verifikationsnummer', template: 'Vorlage laden', preview: 'Vorschau', import: 'Importieren', tasks: 'Aufgaben',
   fieldbook: 'Feldbuch', harvests: 'Ernten', surveys: 'Umfragen', accounts: 'Konten', calendar: 'Kalender erzeugen', audit: 'Protokoll', export_all: 'Alles exportieren',
   verify_chain: 'Integrität prüfen', synthetic: 'SYNTHETISCH', language: 'Sprache', loading: 'Lädt…', error: 'Fehler', online_only: 'Diese Ansicht braucht Netz.',
-  date: 'Datum', farmer: 'Bauer', plot: 'Parzelle', notes: 'Notizen', activity: 'Tätigkeit', season: 'Saison', add: 'Hinzufügen', done: 'Erledigt', open: 'Offen',
+  irrigated: 'Bewässert (kein Regenfeldbau)', hires_workers: 'Beschäftigt familienfremde Arbeitskräfte', date: 'Datum', farmer: 'Bauer', plot: 'Parzelle', notes: 'Notizen', activity: 'Tätigkeit', season: 'Saison', add: 'Hinzufügen', done: 'Erledigt', open: 'Offen',
   amount: 'Betrag', balance: 'Saldo',
 };
 

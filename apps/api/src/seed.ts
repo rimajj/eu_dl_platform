@@ -144,14 +144,30 @@ export async function seed(log = console.log) {
         VALUES ($1,$2,$3,$4,$5, current_date - 400, ${expires === 'NULL' ? 'NULL' : expires}, $6, $7, now(), $7)`, [randomUUID(), coop, code, p.id, `SINT-DOC-${i}`, i % 5 === 0 ? 'uploaded' : 'verified', admin]);
     }
     for (const [i, f] of farmers.entries()) {
-      for (const code of ['DECLARACION_JURADA_NO_DEFORESTACION', 'DECLARACION_LABORAL']) {
+      for (const code of ['DECLARACION_JURADA_NO_DEFORESTACION', 'DECLARACION_LABORAL', 'DECLARACION_AGROQUIMICOS_RESIDUOS']) {
         if (i % 12 === 11) continue;
         await t.query(`INSERT INTO legal_documents (id, org_id, requirement_code, farmer_id, issued_at, expires_at, status, verified_by, verified_at, updated_by)
           VALUES ($1,$2,$3,$4, current_date - 60, current_date + 300, 'verified', $5, now(), $5)`, [randomUUID(), coop, code, f.id, admin]);
       }
       await t.query(`INSERT INTO legal_documents (id, org_id, requirement_code, farmer_id, status, verified_by, verified_at, updated_by) VALUES ($1,$2,'DNI',$3,'verified',$4,now(),$4)`, [randomUUID(), coop, f.id, admin]);
     }
-    for (const code of ['RUC_ACTIVO', 'PARTIDA_REGISTRAL', 'POLITICA_LABORAL_COOP']) {
+    // Documento orientador 4.x / 2.4: einige Bauern beschäftigen Arbeitskräfte (mit Liste + Versicherung), einige Parzellen bewässert (mit Lizenz)
+    for (const [i, f] of farmers.entries()) {
+      if (i % 6 !== 0) continue;
+      await t.query('UPDATE farmers SET hires_workers = true WHERE id=$1', [f.id]);
+      for (const code of ['REGISTRO_TRABAJADORES', 'SEGURO_TRABAJADORES']) {
+        if (i % 18 === 0 && code === 'SEGURO_TRABAJADORES') continue; // Lücke zur Demonstration
+        await t.query(`INSERT INTO legal_documents (id, org_id, requirement_code, farmer_id, issued_at, expires_at, status, verified_by, verified_at, updated_by)
+          VALUES ($1,$2,$3,$4, current_date - 30, current_date + 330, 'verified', $5, now(), $5)`, [randomUUID(), coop, code, f.id, admin]);
+      }
+    }
+    for (const [i, p] of plots.entries()) {
+      if (i % 15 !== 3) continue;
+      await t.query('UPDATE plots SET irrigated = true WHERE id=$1', [p.id]);
+      if (i % 30 === 3) await t.query(`INSERT INTO legal_documents (id, org_id, requirement_code, plot_id, number, issued_at, status, verified_by, verified_at, updated_by)
+        VALUES ($1,$2,'LICENCIA_USO_AGUA',$3,'SINT-ANA', current_date - 200, 'verified', $4, now(), $4)`, [randomUUID(), coop, p.id, admin]);
+    }
+    for (const code of ['RUC_ACTIVO', 'PARTIDA_REGISTRAL', 'POLITICA_LABORAL_COOP', 'POLITICA_ANTICORRUPCION']) {
       await t.query(`INSERT INTO legal_documents (id, org_id, requirement_code, number, issued_at, expires_at, status, verified_by, verified_at, updated_by) VALUES ($1,$2,$3,'SINT', current_date - 100, current_date + 265, 'verified', $4, now(), $4)`, [randomUUID(), coop, code, admin]);
     }
 

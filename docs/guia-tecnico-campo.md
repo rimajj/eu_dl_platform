@@ -63,6 +63,19 @@ Debajo del mapa aparece la lista. ⛔ = error que impide la DDS, ⚠️ = advert
 En la ficha de la parcela: **📷 Tomar foto**. La foto guarda la ubicación GPS. Tome fotos de:
 la plantación con sombra, árboles antiguos, linderos, y los documentos de tenencia (título, constancia de posesión, contrato).
 
+**Documentos legales** (en la ficha de la parcela, botón **＋ Documentos**, también sin señal). La lista sigue el
+*Documento orientador* del MIDAGRI. Lo que no aplica sale en gris y no cuenta. Pida según el caso:
+
+* **Tenencia** (basta uno): título, constancia de posesión, certificado catastral, contrato de arrendamiento,
+  **comodato** o cesión en uso, CCUSAF, título de la comunidad o acta comunal.
+* **Parcela dentro de un Área Natural Protegida**: acuerdo de conservación firmado por la jefatura del ANP.
+* **Parcela con riego** (marque "Con riego (no secano)"): licencia o permiso de uso de agua del ANA.
+* **Todos los productores**: declaración de uso de agroquímicos autorizados por SENASA y manejo de envases y residuos;
+  declaración laboral (sin menores de 18 años, sin trabajo forzoso).
+* **Productor que contrata trabajadores** (marque "Contrata trabajadores fuera de la familia"): lista de trabajadores con pago y
+  seguro (EsSalud/SIS, Seguro Vida Ley).
+* **Parcelas grandes**: más de 10 ha, ficha técnica ambiental; más de 50 ha, DIA o EIA.
+
 ## 6. Sincronizar al volver
 
 Con señal la app sincroniza sola cada 2 minutos. Para forzar: **⟳ Sincronizar ahora**. Espere **0 pendientes**
