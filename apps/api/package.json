@@ -1,0 +1,39 @@
+{
+  "name": "@chacra/api",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "migrate": "tsx src/migrate.ts",
+    "seed": "tsx src/seed.ts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "@tmcw/togeojson": "^7.1.4",
+    "@xmldom/xmldom": "^0.9.12",
+    "eudr-api-client": "^2.2.2",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.12.10",
+    "jose": "^6.3.1",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "shpjs": "^6.2.0",
+    "zod": "^3.25.76",
+    "@chacra/shared": "*"
+  }
+}
